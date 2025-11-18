@@ -9,7 +9,7 @@ import userRoutes from "./routes/user.routes.js";
 import connectToMongoDB from "./db/connectToMongoDB.js";
 const PORT = process.env.PORT || 8000;
 
-
+// Loads .env file → now you can use things like:
 dotenv.config();
 const __dirname = path.resolve();
 app.use(express.json()); // to parse the incoming requests with JSON payloads (from req.body)
@@ -20,9 +20,14 @@ app.use("/api/messages", messageRoutes);
 app.use("/api/users", userRoutes);
 app.use(express.static(path.join(__dirname, "/frontend/dist")));
 
-app.get("*", (req, res) => {
-	res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
+// app.get("*", (req, res) => {
+// 	res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
+// });
+
+app.get(/^\/(?!api).*/, (req, res) => {
+    res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
 });
+
 
 server.listen(PORT, () => {
 	connectToMongoDB();

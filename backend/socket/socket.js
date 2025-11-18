@@ -36,3 +36,7 @@ io.on("connection", (socket) => {
 });
 
 export { app, io, server };
+
+
+// emit() = event bhejna
+// ✔ on() = event sunna
